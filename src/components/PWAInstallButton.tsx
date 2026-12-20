@@ -1,14 +1,23 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Smartphone, X, Download } from "lucide-react";
 import { usePWAInstall } from "../hooks/usePWAInstall";
 
-function InstallGuideModal({ onClose }: { onClose: () => void }) {
-  return (
+function InstallGuideModal({
+  onClose,
+  defaultPlatform,
+}: {
+  onClose: () => void;
+  defaultPlatform: "android" | "ios";
+}) {
+  const [platform, setPlatform] = useState<"android" | "ios">(defaultPlatform);
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="install-guide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -33,43 +42,83 @@ function InstallGuideModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
-          Opening a link always shows a webpage first. Install it once below, then open{" "}
-          <span className="text-[#F3F4F6] font-medium">UrduSub AI</span> from your phone&apos;s
-          home screen icon for full-screen app mode.
+          Works on <span className="text-[#F3F4F6] font-medium">both Android and iPhone</span>.
+          Install it once below, then open UrduSub AI from your home screen icon.
         </p>
 
-        <div className="mt-4 space-y-4 text-sm text-[#D1D5DB]">
-          <div>
-            <p className="font-semibold text-[#E5A93C]">Android (Chrome / Edge)</p>
-            <ol className="mt-1.5 list-decimal list-inside space-y-1 text-xs leading-relaxed text-[#9CA3AF]">
-              <li>
-                Open this link in <span className="text-[#F3F4F6]">Chrome</span> (not inside
-                WhatsApp&apos;s built-in browser).
-              </li>
-              <li>Tap the three-dot menu (⋮) at the top right.</li>
-              <li>
-                Tap <span className="text-[#F3F4F6]">Install app</span> or{" "}
-                <span className="text-[#F3F4F6]">Add to Home screen</span>.
-              </li>
-              <li>Launch UrduSub AI from your app icon — not the link.</li>
-            </ol>
-          </div>
+        {/* Platform Switcher */}
+        <div
+          role="tablist"
+          aria-label="Select phone type"
+          className="mt-4 grid grid-cols-2 gap-1 rounded-lg border border-[#242933] bg-[#0B0D10] p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={platform === "android"}
+            onClick={() => setPlatform("android")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              platform === "android"
+                ? "bg-[#E5A93C] text-[#0B0D10]"
+                : "text-[#9CA3AF] hover:text-[#F3F4F6]"
+            }`}
+          >
+            Android (Chrome)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={platform === "ios"}
+            onClick={() => setPlatform("ios")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              platform === "ios"
+                ? "bg-[#E5A93C] text-[#0B0D10]"
+                : "text-[#9CA3AF] hover:text-[#F3F4F6]"
+            }`}
+          >
+            iPhone (Safari)
+          </button>
+        </div>
 
-          <div className="border-t border-[#242933] pt-3">
-            <p className="font-semibold text-[#E5A93C]">iPhone / iPad (Safari)</p>
-            <ol className="mt-1.5 list-decimal list-inside space-y-1 text-xs leading-relaxed text-[#9CA3AF]">
+        <div className="mt-4 text-sm text-[#D1D5DB]">
+          {platform === "android" ? (
+            <ol className="list-decimal list-inside space-y-2 text-xs leading-relaxed text-[#D1D5DB]">
               <li>
-                Open this link in <span className="text-[#F3F4F6]">Safari</span>.
+                Open this link in <span className="font-semibold text-white">Chrome</span> (not
+                inside WhatsApp&apos;s built-in browser).
               </li>
               <li>
-                Tap the <span className="text-[#F3F4F6]">Share</span> button in the toolbar.
+                Tap the <span className="font-semibold text-white">three-dot menu (⋮)</span> at
+                the top right corner.
+              </li>
+              <li>
+                Tap <span className="font-semibold text-white">Install app</span> or{" "}
+                <span className="font-semibold text-white">Add to Home screen</span>.
+              </li>
+              <li>
+                Tap <span className="font-semibold text-white">Install / Add</span>, then launch
+                UrduSub AI from your home screen icon.
+              </li>
+            </ol>
+          ) : (
+            <ol className="list-decimal list-inside space-y-2 text-xs leading-relaxed text-[#D1D5DB]">
+              <li>
+                Open this link in <span className="font-semibold text-white">Safari</span>.
+              </li>
+              <li>
+                Tap the <span className="font-semibold text-white">Share</span> button in the
+                toolbar.
               </li>
               <li>
                 Scroll down and choose{" "}
-                <span className="text-[#F3F4F6]">Add to Home Screen</span>, then open the icon.
+                <span className="font-semibold text-white">Add to Home Screen</span>.
+              </li>
+              <li>
+                Tap <span className="font-semibold text-white">Add</span>, then open UrduSub AI
+                from your home screen icon.
               </li>
             </ol>
-          </div>
+          )}
         </div>
 
         <button
@@ -80,7 +129,8 @@ function InstallGuideModal({ onClose }: { onClose: () => void }) {
           Got it
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -112,18 +162,30 @@ export function PWAInstallHeaderButton() {
         )}
         <span>Install</span>
       </button>
-      {showGuide ? <InstallGuideModal onClose={() => setShowGuide(false)} /> : null}
+      {showGuide ? (
+        <InstallGuideModal
+          defaultPlatform={isIOS && !isAndroid ? "ios" : "android"}
+          onClose={() => setShowGuide(false)}
+        />
+      ) : null}
     </>
   );
 }
 
 export function PWAInstallCard() {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isAndroid, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
   if (isInstalled) {
     return null;
   }
+
+  const buttonLabel =
+    isIOS && !isAndroid
+      ? "How to Install on iPhone"
+      : isAndroid
+        ? "Install on Android"
+        : "Add to Home Screen";
 
   return (
     <>
@@ -160,13 +222,18 @@ export function PWAInstallCard() {
               className="inline-flex items-center gap-2 rounded-lg border border-[#2C3340] bg-[#1A1E25] px-4 py-2 text-xs font-medium text-[#F3F4F6] hover:bg-[#232934] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Smartphone className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
-              <span>{isIOS ? "How to Install on iPhone" : "Add to Home Screen"}</span>
+              <span>{buttonLabel}</span>
             </button>
           )}
         </div>
       </div>
 
-      {showGuide ? <InstallGuideModal onClose={() => setShowGuide(false)} /> : null}
+      {showGuide ? (
+        <InstallGuideModal
+          defaultPlatform={isIOS && !isAndroid ? "ios" : "android"}
+          onClose={() => setShowGuide(false)}
+        />
+      ) : null}
     </>
   );
 }
