@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0B0D10" />
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="#13161B" stroke="#242933" stroke-width="6" />
+  <!-- Cinema play frame -->
+  <rect x="96" y="116" width="320" height="196" rx="28" fill="#1A1E25" stroke="#E5A93C" stroke-width="10" />
+  <polygon points="232,174 232,254 304,214" fill="#E5A93C" />
+  <!-- Subtitle bars -->
+  <rect x="116" y="348" width="280" height="26" rx="13" fill="#E5A93C" />
+  <rect x="166" y="392" width="180" height="20" rx="10" fill="#D1D5DB" opacity="0.85" />
+</svg>

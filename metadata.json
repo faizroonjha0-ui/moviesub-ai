@@ -1,0 +1,6 @@
+{
+  "name": "UrduSub AI",
+  "description": "Upload Turkish, Spanish, or English videos and automatically generate synced, editable RTL Urdu subtitles with SRT and VTT export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
